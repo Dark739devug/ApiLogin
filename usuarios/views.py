@@ -4,9 +4,8 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.contrib.auth.hashers import check_password
 from rest_framework_simplejwt.tokens import RefreshToken
-
-from .models import Usuario, Rol
-from .serializers import UsuarioSerializer, RolSerializer, LoginSerializer
+from .models import Usuario, Rol, Alumno, Curso, Asignacion
+from .serializers import UsuarioSerializer, RolSerializer, LoginSerializer, AlumnoSerializer, CursoSerializer, AsignacionSerializer
 
 class RolViewSet(viewsets.ModelViewSet):
     queryset = Rol.objects.all()
@@ -58,3 +57,19 @@ class LoginView(APIView):
                 'rol': usuario.rol.nombre,
             }
         }, status=status.HTTP_200_OK)
+    
+
+
+class AlumnoViewSet(viewsets.ModelViewSet):
+    queryset = Alumno.objects.all()
+    serializer_class = AlumnoSerializer
+
+
+class CursoViewSet(viewsets.ModelViewSet):
+    queryset = Curso.objects.all()
+    serializer_class = CursoSerializer
+
+
+class AsignacionViewSet(viewsets.ModelViewSet):
+    queryset = Asignacion.objects.all()
+    serializer_class = AsignacionSerializer

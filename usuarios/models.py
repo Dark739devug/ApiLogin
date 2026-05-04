@@ -17,3 +17,37 @@ class Usuario(models.Model):
 
     def __str__(self):
         return self.username
+
+
+class Alumno(models.Model):
+    Nombre = models.CharField(max_length=100)
+    Apellido = models.CharField(max_length=100)
+    Edad = models.IntegerField()
+    Genero = models.CharField(max_length=25)
+    Correo = models.EmailField()
+    Telefono = models.CharField(max_length=15)
+    FechaMod = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.Nombre
+
+
+class Curso(models.Model):
+    Nombre = models.CharField(max_length=100)
+    Descripcion = models.CharField(max_length=300)
+    FechaMod = models.DateTimeField(auto_now=True)
+    Activo = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.Nombre
+
+
+class Asignacion(models.Model):
+    Comentarios = models.CharField(max_length=300)
+    FechaMod = models.DateTimeField(auto_now=True)
+    Activo = models.BooleanField(default=True)
+    Alumno = models.ForeignKey(Alumno, on_delete=models.CASCADE)
+    Curso = models.ForeignKey(Curso, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.Alumno} - {self.Curso}"
