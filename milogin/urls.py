@@ -27,11 +27,9 @@ def inicio(request):
         <h2>Endpoints disponibles:</h2>
         <ul>
             <li><a href='/api/usuarios/'>/api/usuarios/</a> - CRUD Usuarios</li>
-            <li><a href='/api/roles/'>/api/roles/</a> - CRUD Roles</li>
+            <li><a href='/api/roles/'>/api/roles/</a> - CRUD Roles (Estudiante, Docente, Administrador)</li>
             <li><b>POST /api/login/</b> - Iniciar sesión</li>
-            <li><a href='/api/alumnos/'>/api/alumnos/</a> - CRUD Alumnos</li>
-            <li><a href='/api/cursos/'>/api/cursos/</a> - CRUD Cursos</li>
-            <li><a href='/api/asignaciones/'>/api/asignaciones/</a> - CRUD Asignaciones</li>
+            <li><b>POST /api/token/refresh/</b> - Refrescar token</li>
         </ul>
       
     """)
