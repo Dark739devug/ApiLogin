@@ -1,1 +1,1 @@
-web: gunicorn milogin.wsgi
+web: gunicorn milogin.wsgi:application

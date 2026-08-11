@@ -21,6 +21,14 @@ class UsuarioSerializer(serializers.ModelSerializer):
         validated_data['password'] = make_password(validated_data['password'])
         return super().create(validated_data)
 
+    def validate(self, attrs):
+        rol = attrs.get('rol') or getattr(self.instance, 'rol', None)
+        perfil_id = attrs.get('perfil_id', getattr(self.instance, 'perfil_id', None))
+        roles_academicos = {'alumno', 'estudiante', 'catedrático', 'catedratico', 'docente'}
+        if rol and rol.nombre.casefold() in roles_academicos and not perfil_id:
+            raise serializers.ValidationError({'perfil_id': 'El perfil académico es obligatorio para este rol.'})
+        return attrs
+
     def update(self, instance, validated_data):
         if 'password' in validated_data:
             validated_data['password'] = make_password(validated_data['password'])

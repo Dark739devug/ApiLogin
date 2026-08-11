@@ -1,0 +1,5 @@
+.env
+venv/
+bin/
+obj/
+db.sqlite3

@@ -6,18 +6,19 @@ from django.contrib.auth.hashers import check_password
 from rest_framework_simplejwt.tokens import RefreshToken
 from .models import Usuario, Rol
 from .serializers import UsuarioSerializer, RolSerializer, LoginSerializer
+from .permissions import IsInternalService
 
 
 class RolViewSet(viewsets.ModelViewSet):
     queryset = Rol.objects.all()
     serializer_class = RolSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsInternalService]
 
 
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = Usuario.objects.all()
     serializer_class = UsuarioSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsInternalService]
 
 
 class LoginView(APIView):
@@ -47,8 +48,11 @@ class LoginView(APIView):
 
         refresh = RefreshToken()
         refresh['user_id'] = usuario.id
+        refresh['user_id'] = usuario.id
         refresh['correo'] = usuario.correo
         refresh['rol'] = usuario.rol.nombre
+        refresh['identificador'] = str(usuario.identificador)
+        refresh['perfil_id'] = usuario.perfil_id
 
         return Response({
             'access': str(refresh.access_token),
@@ -58,5 +62,7 @@ class LoginView(APIView):
                 'username': usuario.username,
                 'correo': usuario.correo,
                 'rol': usuario.rol.nombre,
+                'identificador': str(usuario.identificador),
+                'perfil_id': usuario.perfil_id,
             }
         }, status=status.HTTP_200_OK)
